@@ -50,6 +50,9 @@ a{color:#0E7490}a:hover{color:#14181D}
 .vbtn{position:absolute;right:12px;bottom:12px;font:500 12px/1 'IBM Plex Mono',monospace;letter-spacing:.06em;padding:9px 12px;border-radius:100px;border:0;background:#14181D;color:#FFFFFF;cursor:pointer;min-height:32px}
 .vbtn:focus-visible{outline:2px solid #06B6D4;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.wire i,.seg,.slab,.flow{animation:none;opacity:1}}
+.lbadge{position:absolute;left:14px;top:14px;display:flex;gap:10px;align-items:center;background:#14181D;color:#F8F6F1;border-radius:100px;padding:8px 14px 8px 8px;font:500 12px/1 'IBM Plex Mono',monospace;letter-spacing:.06em;pointer-events:none}
+.lbadge svg{width:26px;height:26px;overflow:visible}
+@media(max-width:480px){.lbadge{left:10px;top:10px;padding:6px 11px 6px 6px;font-size:10.5px;gap:8px}.lbadge svg{width:20px;height:20px}}
 </style>
 <style>@media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}</style>
 </head>
@@ -106,6 +109,7 @@ a{color:#0E7490}a:hover{color:#14181D}
 <div style="flex: 1 1 460px; min-width: 0; position: relative; z-index: 1">
 <div style="position: relative">
 <video id="demo" src="nochurn-email-assembly.mp4" poster="poster.jpg" width="1920" height="1080" preload="metadata" autoplay="" muted="" loop="" playsinline="" aria-label="Animation: lesson 1 assembling in an inbox — learn, grab a template, do a task" style="display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 18px; border: 1px solid #E3DFD6; background: #FFFFFF"></video>
+<div class="lbadge" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="#3A4047" stroke-width="13"></circle><circle cx="50" cy="50" r="40" fill="none" stroke="#06B6D4" stroke-width="13" pathLength="100" stroke-dasharray="12.5 87.5" transform="rotate(-90 50 50)"></circle></svg><span>LESSON 1 OF 8</span></div>
 <button id="demoBtn" class="vbtn" type="button" aria-pressed="false" aria-label="Pause animation">Pause</button>
 </div>
 <a href="email.html" class="mono" style="display: inline-block; margin-top: 12px; font-size: 13px; color: #0E7490">Read a sample lesson →</a>
