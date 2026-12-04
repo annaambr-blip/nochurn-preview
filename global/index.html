@@ -50,11 +50,13 @@ a{color:#0E7490}a:hover{color:#14181D}
 .vbtn{position:absolute;right:12px;bottom:12px;font:500 12px/1 'IBM Plex Mono',monospace;letter-spacing:.06em;padding:9px 12px;border-radius:100px;border:0;background:#14181D;color:#FFFFFF;cursor:pointer;min-height:32px}
 .vbtn:focus-visible{outline:2px solid #06B6D4;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.wire i,.seg,.slab,.flow{animation:none;opacity:1}}
+.bigring{position:absolute;z-index:0;pointer-events:none;overflow:visible;width:380px;height:380px;right:-150px;top:470px}
+@media(min-width:900px){.bigring{width:640px;height:640px;right:-220px;top:10px}}
 </style>
 <style>@media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}</style>
 </head>
 <body>
-<div id="top" style="width: 100%; background: #F8F6F1">
+<div id="top" style="width: 100%; background: #F8F6F1; overflow-x: clip">
 
 <!-- ANNOUNCEMENT -->
 <a href="#start" style="display: block; position: sticky; top: 0; z-index: 20; background: #F1EEE7; border-bottom: 1px solid #E3DFD6; text-decoration: none; color: #14181D">
@@ -93,8 +95,9 @@ a{color:#0E7490}a:hover{color:#14181D}
 <main>
 
 <!-- 1 · HERO: the offer + the product in motion -->
-<section id="start" style="max-width: 1100px; margin: 0 auto; padding: 48px 20px 40px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
-<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<section id="start" style="max-width: 1100px; margin: 0 auto; padding: 48px 20px 40px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center; position: relative">
+<svg class="bigring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="#ECE8DF" stroke-width="13"></circle><circle cx="61" cy="14" r="11" fill="#06B6D4"></circle></svg>
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px; position: relative; z-index: 1">
 <div style="display: flex; gap: 10px; align-items: center"><span class="mono" style="font-size: 11px; letter-spacing: 0.12em; background: #06B6D4; border-radius: 6px; padding: 4px 8px">FREE COURSE</span><span class="eb">Customer Success Basics</span></div>
 <h1 style="margin: 0; font-size: clamp(34px, 5.4vw, 54px); font-weight: 600; letter-spacing: -0.035em; line-height: 1.05">Learn Customer Success as a <span style="color: #0E7490">system</span> — in 8 short emails.</h1>
 <p style="margin: 0; font-size: 17px; line-height: 1.55; color: #3A4047; max-width: 42ch">No feeds, no 40-hour course. One lesson and one template a day.</p>
@@ -103,7 +106,7 @@ a{color:#0E7490}a:hover{color:#14181D}
 <span class="hand" style="margin-top: -2px">8 days · 7 min a day — that's it</span>
 <div style="display: flex; gap: 10px; align-items: center; padding-top: 6px; border-top: 1px solid #E3DFD6; padding-top: 14px"><svg viewBox="0 0 100 100" aria-hidden="true" style="width: 22px; height: 22px; flex: none; overflow: visible"><circle cx="50" cy="50" r="40" fill="none" stroke="#14181D" stroke-width="13"></circle><circle cx="61" cy="14" r="11" fill="#06B6D4"></circle></svg><span style="font-size: 14px; color: #3A4047">Built by practitioners with <b>35+ years</b> in Customer Success and CX</span></div>
 </div>
-<div style="flex: 1 1 460px; min-width: 0">
+<div style="flex: 1 1 460px; min-width: 0; position: relative; z-index: 1">
 <div style="position: relative">
 <video id="demo" src="nochurn-email-assembly.mp4" poster="poster.jpg" width="1920" height="1080" preload="metadata" autoplay="" muted="" loop="" playsinline="" aria-label="Animation: lesson 1 assembling in an inbox — learn, grab a template, do a task" style="display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 18px; border: 1px solid #E3DFD6; background: #FFFFFF"></video>
 <button id="demoBtn" class="vbtn" type="button" aria-pressed="false" aria-label="Pause animation">Pause</button>
