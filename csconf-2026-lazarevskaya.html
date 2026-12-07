@@ -1,0 +1,260 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>AI-first Customer Success · итоги CS Conf 2026 · nochurn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:Inter,sans-serif;color:#0F172A;background:#fff;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;text-align:left}
+.w{max-width:1080px;margin:0 auto;padding:0 24px}
+.h{font-family:Manrope,sans-serif;font-weight:800;letter-spacing:-.04em}
+.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:1px solid #F1F5F9;gap:12px}
+.top span{font:600 14px Inter;color:#64748B}
+.eb{display:inline-flex;align-items:center;gap:10px;font:600 14px Inter;color:#0891B2}.eb:before{content:"";width:28px;height:2px;background:#06B6D4}
+.sps{display:flex;gap:8px;overflow-x:auto;padding:18px 0 4px;scrollbar-width:none}.sps::-webkit-scrollbar{display:none}
+.sp{flex:none;display:flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border:1.5px solid #E2E8F0;border-radius:999px;text-decoration:none;color:#94A3B8}
+.sp img{width:32px;height:32px;border-radius:50%;object-fit:cover;filter:grayscale(1);opacity:.55}
+.sp b{display:block;font:700 13px Inter;color:#64748B}.sp i{font-style:normal;font-size:12px}.sp em{font-style:normal;font-size:11px;font-weight:600;margin-left:2px}
+.sp.av{color:#475569}.sp.av img{filter:none;opacity:1}.sp.av b{color:#0F172A}.sp.av:hover{border-color:#06B6D4}.sp.on{border-color:#06B6D4;background:#ECFEFF}.sp.on img{filter:none;opacity:1}.sp.on b{color:#0F172A}.sp.on i{color:#0E7490}
+.hero{padding:60px 0 30px;display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:end}
+.hero h1{font-size:clamp(44px,6.4vw,84px);line-height:.98;margin-top:18px}
+.lead{font-size:18px;line-height:1.55;color:#475569;margin-top:22px;max-width:44ch}
+.who{display:flex;align-items:center;gap:14px;margin-top:28px}.who img{width:52px;height:52px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #fff,0 0 0 5px #A5F3FC}
+.who b{display:block;font-size:16px}.who span{font-size:14px;color:#64748B}
+.toc{border:1.5px solid #E2E8F0;border-radius:24px;padding:10px}
+.toc a{display:flex;align-items:center;gap:14px;padding:14px;border-radius:14px;text-decoration:none;color:#0F172A;font:700 16px Manrope,sans-serif;letter-spacing:-.01em;transition:background .2s}
+.toc a:hover{background:#ECFEFF}.toc a b{font:800 13px Manrope,sans-serif;color:#06B6D4;width:22px}.toc a em{margin-left:auto;font-style:normal;font-size:13px;font-weight:600;color:#94A3B8;font-family:Inter}
+.sec{padding:64px 0;scroll-margin-top:10px}.sec h2{font-size:clamp(30px,3.8vw,46px);line-height:1.04;margin-top:12px;max-width:22ch}
+.sub{font-size:17px;line-height:1.55;color:#64748B;margin-top:12px;max-width:60ch}
+/* flip */
+.fls{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+.fl{position:relative;height:210px;perspective:1000px}
+.ff,.fb{position:absolute;inset:0;border-radius:24px;padding:24px;display:flex;flex-direction:column;backface-visibility:hidden;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.ff{background:#F8FAFC;border:1.5px solid #E2E8F0}.fb{background:#0F172A;color:#fff;transform:rotateY(180deg)}
+.fl.on .ff{transform:rotateY(-180deg)}.fl.on .fb{transform:rotateY(0)}
+.ff b,.fb b{font:600 13px Inter;color:#94A3B8}.fb b{color:#67E8F9}
+.fq{font:800 26px/1.15 Manrope,sans-serif;letter-spacing:-.03em;margin-top:14px}
+.ff em{margin-top:auto;font-style:normal;font:600 14px Inter;color:#0891B2}
+.fl:hover .ff{border-color:#06B6D4}
+.fn{font:800 64px/1 Manrope,sans-serif;letter-spacing:-.05em;color:#A5F3FC;margin-top:12px}.fd{font-size:15px;line-height:1.4;color:#CBD5E1;margin-top:auto}
+.chg{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.cg{border-radius:24px;padding:26px 28px;border:1.5px solid #E2E8F0;display:flex;flex-direction:column;gap:10px}
+.cg b{font:800 48px/1 Manrope,sans-serif;letter-spacing:-.04em;color:#0891B2;white-space:nowrap}.cg span{font-size:15px;line-height:1.4;color:#475569}
+.note{margin-top:48px;font:700 20px/1.35 Manrope,sans-serif;letter-spacing:-.02em}
+/* shift toggle */
+.tg{display:inline-flex;background:#F1F5F9;border-radius:999px;padding:5px;margin-top:28px;position:relative}
+.tg button{position:relative;z-index:1;padding:11px 26px;border-radius:999px;font:700 15px Inter;color:#64748B;transition:color .25s}
+.tg button.on{color:#fff}.tg i{position:absolute;top:5px;bottom:5px;left:5px;border-radius:999px;background:#0F172A;transition:all .35s cubic-bezier(.2,.8,.2,1)}
+.tg.n i{background:#0891B2}
+.big{margin-top:24px;font:800 clamp(24px,3vw,34px)/1.2 Manrope,sans-serif;letter-spacing:-.03em;max-width:30ch;min-height:2.4em}
+.mt{margin-top:24px;border:1.5px solid #E2E8F0;border-radius:24px;overflow:hidden}
+.mr{display:grid;grid-template-columns:200px 1fr;gap:20px;padding:18px 24px;border-top:1px solid #F1F5F9;font-size:16px;line-height:1.45;align-items:center}.mr:first-child{border-top:none}
+.mk{font-weight:700;color:#64748B;font-size:14px}.mv{position:relative;display:grid}.mv span{grid-area:1/1;transition:opacity .35s,transform .35s}
+.mv .n{opacity:0;transform:translateY(8px);color:#0F172A;font-weight:600}.mv .o{color:#475569}
+.S .mv .o{opacity:0;transform:translateY(-8px)}.S .mv .n{opacity:1;transform:none}.S .mt{border-color:#A5F3FC;background:#F0FDFF}
+.why{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;align-items:center}.why b{font:600 14px Inter;color:#64748B;margin-right:4px}.why span{font-size:14px;padding:8px 14px;border-radius:999px;background:#F8FAFC;border:1px solid #E2E8F0}
+/* explorer */
+.fil{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;align-items:center}
+.ch{padding:9px 16px;border-radius:999px;border:1.5px solid #E2E8F0;font:600 14px Inter;color:#475569;transition:all .2s}.ch:hover{border-color:#06B6D4}.ch.on{background:#0F172A;border-color:#0F172A;color:#fff}
+.srow{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;align-items:center}.srow b{font:600 13px Inter;color:#94A3B8;margin-right:4px}
+.sc{padding:6px 12px;border-radius:8px;background:#F8FAFC;font:600 13px Inter;color:#64748B;transition:all .2s}.sc:hover{background:#ECFEFF;color:#0E7490}.sc.on{background:#06B6D4;color:#fff}
+.ex{display:grid;grid-template-columns:400px 1fr;gap:20px;margin-top:22px;align-items:start}
+.tl{display:flex;flex-direction:column;gap:8px}
+.ti{display:grid;grid-template-columns:34px 1fr;gap:4px 10px;padding:16px 18px;border:1.5px solid #E2E8F0;border-radius:18px;transition:all .25s;width:100%}
+.ti:hover{border-color:#A5F3FC}.ti.on{border-color:#06B6D4;background:#F0FDFF;box-shadow:0 8px 24px -12px rgba(8,145,178,.35)}
+.ti.dim{opacity:.32}.ti>b{font:800 16px/1.3 Manrope,sans-serif;color:#06B6D4;grid-row:span 2}
+.ti>span{font:700 16px/1.3 Manrope,sans-serif;letter-spacing:-.01em}
+.bar{display:flex;align-items:center;gap:10px;font-size:12px;color:#94A3B8}.bar i{display:block;height:5px;border-radius:5px;background:#A5F3FC;transition:width .4s}.ti.on .bar i{background:#06B6D4}
+.ti .dn{display:none;margin-left:auto;width:8px;height:8px;border-radius:50%;background:#06B6D4}.ti.done .dn{display:block}
+.pn{position:sticky;top:16px;border-radius:28px;background:#0F172A;color:#fff;padding:32px}
+.pn .pt{font:600 13px Inter;color:#67E8F9}.pn h3{font:800 32px/1.1 Manrope,sans-serif;letter-spacing:-.03em;margin-top:10px}
+.pw{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}.pw span{font:600 12px Inter;padding:5px 10px;border-radius:7px;background:rgba(255,255,255,.08);color:#CBD5E1}.pw span.hl{background:#06B6D4;color:#fff}
+.evs{display:flex;flex-direction:column;gap:10px;margin-top:22px}
+.ev{display:grid;grid-template-columns:110px 1fr;gap:14px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.05);font-size:15px;line-height:1.45;color:#E2E8F0;opacity:0;transform:translateY(8px);animation:up .45s forwards}
+.ev b{font:700 13px Inter;color:#A5F3FC;padding-top:2px}
+@keyframes up{to{opacity:1;transform:none}}
+.do{margin-top:18px;padding:18px;border-radius:18px;background:#fff;color:#0F172A}
+.do b{display:block;font:700 13px Inter;color:#0891B2}.do p{font-size:16px;line-height:1.5;margin-top:6px}
+.take{margin-top:12px;display:inline-flex;align-items:center;gap:10px;font:600 14px Inter;color:#0891B2;padding:10px 14px;border-radius:999px;background:#ECFEFF}
+.take.on{background:#06B6D4;color:#fff}
+.nav2{display:flex;justify-content:space-between;margin-top:18px}.nav2 button{font:600 14px Inter;color:#94A3B8}.nav2 button:hover{color:#fff}
+.vd{margin-top:16px;font:700 18px/1.4 Manrope,sans-serif;letter-spacing:-.01em;max-width:60ch}.vd span{color:#0891B2}
+/* roles */
+.rls{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:26px}
+.rl{border:1.5px solid #E2E8F0;border-radius:18px;padding:18px 20px;transition:all .25s;display:flex;flex-direction:column}
+.rl:hover{border-color:#06B6D4}.rn{font:800 17px Manrope,sans-serif;letter-spacing:-.01em;display:flex;justify-content:space-between;gap:10px}
+.rn:after{content:"+";color:#06B6D4;font-size:20px;line-height:1;transition:transform .25s}
+.rd{font-size:14px;line-height:1.45;color:#475569;overflow:hidden;max-height:0;transition:max-height .35s,margin .35s}.rl.on .rd{max-height:120px;margin-top:8px}.rl.on{background:#F0FDFF;border-color:#A5F3FC}.rl.on .rn:after{transform:rotate(45deg)}
+.rd i{display:block;font-style:normal;font:600 12px Inter;color:#0891B2;margin-bottom:4px}
+/* skills */
+.skw{display:grid;grid-template-columns:1fr 320px;gap:20px;margin-top:26px;align-items:start}
+.sks{display:flex;flex-direction:column;gap:8px}
+.sk{display:flex;align-items:center;gap:18px;justify-content:space-between;padding:16px 18px;border:1.5px solid #E2E8F0;border-radius:18px;transition:border-color .2s}
+.skt b{display:block;font:800 16px Manrope,sans-serif}.skt span{display:block;font-size:14px;line-height:1.4;color:#64748B;margin-top:3px}
+.sg{flex:none;display:flex;background:#F1F5F9;border-radius:12px;padding:3px}
+.sg button{padding:8px 12px;border-radius:9px;font:600 13px Inter;color:#64748B;white-space:nowrap;transition:all .2s}
+.sg button.on[data-v="0"]{background:#fff;color:#0F172A;box-shadow:0 1px 3px rgba(0,0,0,.1)}.sg button.on[data-v="1"]{background:#A5F3FC;color:#0E7490}.sg button.on[data-v="2"]{background:#06B6D4;color:#fff}
+.res{position:sticky;top:16px;border-radius:24px;background:#F0FDFF;border:1.5px solid #CFFAFE;padding:24px}
+.res .rv{font:800 56px/1 Manrope,sans-serif;letter-spacing:-.05em;color:#0891B2;margin-top:8px}.res .rv small{font-size:22px;color:#94A3B8}
+.rb{height:8px;border-radius:8px;background:#CFFAFE;margin-top:14px;overflow:hidden}.rb i{display:block;height:100%;background:#06B6D4;width:0;transition:width .5s}
+.rt{font-size:15px;line-height:1.5;color:#334155;margin-top:16px}.rt a{color:#0891B2;font-weight:600}
+.quote{padding:36px 40px;border-radius:28px;background:#0F172A;color:#fff;font:800 clamp(26px,3.4vw,40px)/1.15 Manrope,sans-serif;letter-spacing:-.03em}
+.quote div{font:500 15px Inter;color:#94A3B8;margin-top:14px;letter-spacing:0}
+.lns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}.ln{padding:22px 24px;border-radius:20px;background:#F8FAFC;font:700 19px/1.35 Manrope,sans-serif;letter-spacing:-.015em;border-left:3px solid #06B6D4}
+.cks{margin-top:24px;display:flex;flex-direction:column;gap:10px}
+.ck{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border:1.5px solid #E2E8F0;border-radius:16px;cursor:pointer;font-size:16px;line-height:1.5;transition:all .2s}
+.ck i{display:block;font-style:normal;font:600 12px Inter;color:#0891B2;margin-bottom:2px}
+.ck input{appearance:none;flex:none;width:24px;height:24px;border-radius:7px;border:2px solid #A5F3FC;margin-top:1px;cursor:pointer;display:grid;place-content:center}
+.ck input:checked{background:#06B6D4;border-color:#06B6D4}.ck input:checked:after{content:"";width:10px;height:6px;border:2.5px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.ck:has(input:checked){border-color:#A5F3FC;background:#F0FDFF}.ck:has(input:checked) span{color:#64748B}
+.prog{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px}.prog b{font:800 18px Manrope,sans-serif}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 15px Inter;text-decoration:none;border-radius:999px;padding:13px 22px;cursor:pointer;border:none}
+.bp{background:#0891B2;color:#fff}.bs{background:#fff;color:#0F172A;border:1.5px solid #E2E8F0}
+details{margin-top:8px}summary{cursor:pointer;font:700 16px Manrope,sans-serif;list-style:none;display:flex;align-items:center;gap:10px}summary::-webkit-details-marker{display:none}summary:after{content:"+";color:#06B6D4;font-size:20px}details[open] summary:after{content:"−"}
+.src{list-style:none;margin-top:16px;columns:2;column-gap:32px;font-size:14px;line-height:1.5;color:#475569}.src li{break-inside:avoid;margin-bottom:8px}.src b{color:#0F172A}
+.foot{border-top:1px solid #F1F5F9;padding:32px 0 56px;font-size:14px;line-height:1.6;color:#64748B}
+@media(max-width:860px){
+.hero{grid-template-columns:1fr;gap:28px;padding-top:36px}.fls{grid-template-columns:1fr}.fl{height:170px}.chg{grid-template-columns:1fr}.cg b{font-size:34px}
+.ex{grid-template-columns:1fr}.pn{position:static;min-height:0;padding:22px;border-radius:22px;margin:2px 0 6px}.pn h3{font-size:24px}.ev{grid-template-columns:1fr;gap:4px}
+.mr{grid-template-columns:1fr;gap:4px;padding:16px 18px}.rls{grid-template-columns:1fr}.skw{grid-template-columns:1fr}.res{position:static}
+.sk{flex-direction:column;align-items:stretch;gap:12px}.sg button{flex:1;text-align:center;padding:9px 6px}.lns{grid-template-columns:1fr}.src{columns:1}.sec{padding:48px 0}.quote{padding:26px}.tg button{padding:10px 18px}}
+
+.ctx{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.ctx span{font:600 14px Inter;padding:8px 14px;border-radius:999px;background:#F8FAFC;border:1px solid #E2E8F0;color:#334155}.ctx b{color:#0891B2}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:26px;min-height:52px}
+.fc{font:700 16px Manrope,sans-serif;padding:12px 18px;border-radius:14px;background:#F8FAFC;border:1.5px solid #E2E8F0;opacity:0;transform:translateY(6px);animation:up .4s forwards}
+.fc.ar{background:none;border:none;padding:0 2px;color:#94A3B8}.S .fc{background:#ECFEFF;border-color:#A5F3FC}.S .fc.ar{background:none;color:#06B6D4}
+.prb{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.prb li{font-size:15px;line-height:1.45;color:#475569;padding:16px 18px;border-radius:16px;background:#FFF7ED00;border:1.5px dashed #E2E8F0}
+.sgs{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.sgc{font:600 15px Inter;padding:10px 14px;border-radius:12px;background:#fff;border:1.5px solid #A5F3FC}.sgc i{font-style:normal;font:700 11px Inter;color:#0891B2;margin-right:8px}
+.stgs{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:40px;position:relative}
+.stgs:before{content:"";position:absolute;left:16px;right:16px;top:15px;height:3px;background:linear-gradient(90deg,#06B6D4 50%,#E2E8F0 50%)}
+.stg{position:relative;padding:44px 16px 0 0;display:flex;flex-direction:column;gap:4px}
+.stg:before{content:"";position:absolute;left:4px;top:4px;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid #06B6D4}
+.stg[data-k="2"]:before{border-color:#CBD5E1}.stg.now:before{background:#06B6D4;box-shadow:0 0 0 6px #CFFAFE}
+.stg i{font-style:normal;font:600 13px Inter;color:#64748B}.stg b{font:800 19px Manrope,sans-serif;letter-spacing:-.02em}
+.stg em{position:absolute;top:-30px;left:0;font-style:normal;font:700 12px Inter;color:#fff;background:#0891B2;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.stg.on b{color:#0891B2}.stgd{margin-top:16px;font-size:16px;line-height:1.5;color:#334155;padding:16px 18px;border-radius:16px;background:#F0FDFF;max-width:70ch}
+.sim{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:24px;align-items:stretch}
+.sip{border:1.5px solid #E2E8F0;border-radius:24px;padding:26px;display:flex;flex-direction:column;justify-content:center;gap:24px}
+.slh{display:flex;justify-content:space-between;font-size:15px}.slh b{font-weight:700}.slh span{font-weight:600;color:#0891B2}
+.sl input{width:100%;margin-top:10px;accent-color:#06B6D4;height:6px}
+.sio{border-radius:24px;background:#0F172A;color:#fff;padding:26px;display:flex;flex-direction:column;gap:16px}
+.ix{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ix>div{border-radius:16px;background:rgba(255,255,255,.06);padding:16px}
+.ix i{display:block;font-style:normal;font:600 12px Inter;color:#94A3B8}.ix b{display:block;font:800 28px Manrope,sans-serif;letter-spacing:-.03em;margin-top:6px}.ix small{display:block;font-size:13px;color:#CBD5E1;margin-top:4px}
+.mtr{height:8px;border-radius:8px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:10px}.mtr i{display:block;height:100%;width:0;transition:width .4s;border-radius:8px}
+.dec{border-radius:18px;background:#fff;color:#0F172A;padding:18px;margin-top:auto}.dec i{display:block;font-style:normal;font:700 13px Inter;color:#0891B2}.dec b{display:block;font:800 22px Manrope,sans-serif;letter-spacing:-.02em;margin-top:6px}.dec span{display:block;font-size:15px;line-height:1.45;color:#475569;margin-top:6px}
+.arw{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px;align-items:start}
+.lv{display:flex;flex-direction:column;gap:8px}.lvr{display:grid;grid-template-columns:120px 1fr;align-items:center;gap:14px;padding:16px 18px;border-radius:16px;border:1.5px solid #E2E8F0;transition:all .3s}
+.lvr i{font-style:normal;font:700 12px Inter;color:#64748B}.lvr i b{display:block;font:800 18px Manrope,sans-serif;color:#0F172A}.lvr span{font:700 16px Manrope,sans-serif}
+.lvr.l0{background:#ECFEFF;border-color:#A5F3FC}.lvr.l2{background:#F8FAFC}
+.ros{display:flex;flex-direction:column;gap:8px}.ro{padding:14px 16px;border-left:3px solid #06B6D4;background:#F8FAFC;border-radius:0 14px 14px 0}.ro b{display:block;font:800 16px Manrope,sans-serif}.ro span{display:block;font-size:14px;line-height:1.45;color:#475569;margin-top:3px}
+.cap{margin-top:40px;border-radius:24px;border:1.5px solid #CFFAFE;background:#F0FDFF;padding:26px;display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:center}
+.cap .sl input{background:transparent}.cpo{text-align:center}.cpo b{display:block;font:800 72px/1 Manrope,sans-serif;letter-spacing:-.05em;color:#0891B2}.cpo span{font-size:15px;color:#475569}
+.sw{display:inline-flex;gap:6px;margin-top:4px}
+.qs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px}.q{border-radius:20px;padding:20px;border:1.5px dashed #CBD5E1}.q.a{border:1.5px solid #A5F3FC;background:#F0FDFF}
+.q i{font-style:normal;font:700 12px Inter;color:#94A3B8}.q.a i{color:#0891B2}.q b{display:block;font:800 18px Manrope,sans-serif;margin-top:8px}.q span{display:block;font-size:15px;line-height:1.45;color:#475569;margin-top:6px}
+@media(max-width:860px){.prb,.sim,.arw,.cap,.qs{grid-template-columns:1fr}.stgs{grid-template-columns:1fr;gap:18px}.stgs:before{left:15px;right:auto;top:10px;bottom:10px;width:3px;height:auto;background:linear-gradient(180deg,#06B6D4 50%,#E2E8F0 50%)}.stg{padding:2px 0 0 48px}.stg em{position:static;align-self:flex-start;margin-top:4px}.lvr{grid-template-columns:96px 1fr}.fc{font-size:14px;padding:10px 12px}.cpo b{font-size:56px}}
+</style></head><body id="top">
+<div class="w">
+<div class="top"><img src="img/logo-dark.svg" style="height:26px" alt="nochurn"><span>Итоги CS Conf 2026</span></div>
+<nav class="sps"><a class="sp av" href=csconf-2026-itogi.html><img src="img/marina.jpg" alt=""><span><b>Марина</b><i>Тренды CS 2027</i></span></a><a class="sp on" href=csconf-2026-lazarevskaya.html><img src="img/lazarevskaya.jpg" alt=""><span><b>Екатерина</b><i>AI-first CS</i></span></a><a class="sp"><img src="img/pruger.jpg" alt=""><span><b>Алла</b><i>Health Score</i></span><em>скоро</em></a><a class="sp"><img src="img/anna_blue.jpg" alt=""><span><b>Анна</b><i>Success-led компания</i></span><em>скоро</em></a><a class="sp"><img src="img/plotnikov.jpg" alt=""><span><b>Григорий</b><i>CS в enterprise</i></span><em>скоро</em></a><a class="sp"><img src="img/nekrasov.jpg" alt=""><span><b>Дмитрий</b><i>Метрики CS</i></span><em>скоро</em></a><a class="sp"><img src="img/schweizer.jpg" alt=""><span><b>Виктория</b><i>Психология CS-команд</i></span><em>скоро</em></a></nav>
+<header class="hero"><div>
+<div class="eb">Как построить CS вокруг сигналов, людей и AI-агентов</div>
+<h1 class="h"><span style="background:linear-gradient(transparent 60%,#A5F3FC 60%,#A5F3FC 92%,transparent 92%);padding:0 .1em;margin-left:-.1em">AI-first</span> Customer Success</h1>
+<p class="lead">TaxDome перестраивает CS так, чтобы человек подключался только там, где он меняет результат. Екатерина рассказала, где они сейчас и с чем столкнулись.</p>
+<div class="who"><img src="img/lazarevskaya.jpg" alt=""><div><b>Екатерина Лазаревская</b><span>VP of Customer Success, TaxDome</span></div></div>
+<div class="ctx"><span><b>12 000</b> клиентов</span><span><b>50</b> человек в команде</span><span><b>3</b> функции: CS, онбординг, поддержка</span></div>
+</div>
+<nav class="toc"><a href="#shift"><b>01</b>Работа по сигналам</a><a href="#sim"><b>02</b>Нужен ли человек</a><a href="#team"><b>03</b>Как устроена команда</a><a href="#qs"><b>04</b>Открытые вопросы</a><a href="#plan"><b>05</b>С чего начать</a></nav>
+</header>
+
+<section class="sec" id="shift"><div class="eb">01 · Работа по сигналам</div><h2 class="h">Единица работы — не клиент, а сигнал</h2>
+<p class="sub">Если строить CS с нуля сегодня, стали бы мы закреплять клиентов за менеджерами? Ответ TaxDome: нет.</p>
+<div class="tg" id="tg"><i></i><button type="button">Было: портфель</button><button type="button">Цель: сигналы</button></div>
+<div class="flow" id="fo"><span class="fc">Клиент</span><span class="fc ar">→</span><span class="fc">Сегмент</span><span class="fc ar">→</span><span class="fc">Менеджер</span><span class="fc ar">→</span><span class="fc">Регулярные касания</span></div><div class="flow" id="fn" style="display:none"><span class="fc">Данные + AI</span><span class="fc ar">→</span><span class="fc">Сигнал</span><span class="fc ar">→</span><span class="fc">Сценарий</span><span class="fc ar">→</span><span class="fc">Исполнитель</span><span class="fc ar">→</span><span class="fc">Результат</span></div>
+<ul class="prb" id="po"><li>Длинный хвост маленьких клиентов почти без внимания, и они чаще уходят</li><li>Большим клиентам часто не нужно столько часов, сколько запланировано</li><li>Результат зависит от конкретного менеджера: что-то пропустил, и никто не заметил</li></ul>
+<div id="pn2" style="display:none"><div class="sgs"><span class="sgc"><i>Protect</i>Продления</span><span class="sgc"><i>Protect</i>Здоровье и отток</span><span class="sgc"><i>Grow</i>Платежи</span><span class="sgc"><i>Grow</i>Расширение</span><span class="sgc"><i>Grow</i>Партнёрские продукты</span><span class="sgc"><i>Grow</i>Активация</span></div><p class="sub" style="font-size:15px">Сигналы ловят правила и автоматизации. AI собирает контекст и готовит реакцию.</p></div>
+<div class="stgs"><button class="stg" data-k="0"><i>Было</i><b>Портфель</b></button><button class="stg now" data-k="1"><i>Сейчас</i><b>Сигналы в портфеле</b><em>TaxDome сейчас</em></button><button class="stg" data-k="2"><i>Цель</i><b>Управление по сигналам</b></button></div><div class="stgd" id="stgd"></div>
+</section>
+
+<section class="sec" id="sim" style="padding-top:20px"><div class="eb">02 · Нужен ли человек</div><h2 class="h">Индекс здоровья ≠ индекс внимания</h2>
+<p class="sub">Высокий риск ещё не значит, что нужен менеджер. Подвигайте ползунки или выберите пример.</p>
+<div class="fil"><button class="ch" data-p="0">$200 · нет платежей 14 дней</button><button class="ch on" data-p="1">$200 000 · нет платежей 14 дней</button><button class="ch" data-p="2">Фирма закрывается</button></div>
+<div class="sim"><div class="sip"><div class="sl"><div class="slh"><b>Ценность клиента</b><span id="sv0"></span></div><input type="range" min="0" max="4" step="1" data-k="0"></div><div class="sl"><div class="slh"><b>Сила сигнала</b><span id="sv1"></span></div><input type="range" min="0" max="4" step="1" data-k="1"></div><div class="sl"><div class="slh"><b>Срочность</b><span id="sv2"></span></div><input type="range" min="0" max="4" step="1" data-k="2"></div><div class="sl"><div class="slh"><b>Можем повлиять</b><span id="sv3"></span></div><input type="range" min="0" max="4" step="1" data-k="3"></div></div>
+<div class="sio"><div class="ix"><div><i>Индекс здоровья</i><b id="hs"></b><small>что происходит с клиентом</small><div class="mtr"><i id="hm"></i></div></div><div><i>Индекс внимания</i><b id="as"></b><small>стоит ли вмешиваться</small><div class="mtr"><i id="am"></i></div></div></div>
+<div class="dec"><i>Что делаем</i><b id="dd"></b><span id="dt"></span></div></div></div>
+<p class="sub" style="font-size:14px">Индекс внимания = ценность × сила сигнала × срочность × вероятность повлиять. Модель упрощена для иллюстрации.</p>
+</section>
+
+<section class="sec" id="team" style="padding-top:20px"><div class="eb">03 · Как устроена команда</div><h2 class="h">Цифровой слой по умолчанию. Человек по сигналу</h2>
+<p class="sub">Один принцип для трёх функций. Выберите функцию.</p>
+<div class="fil"><button class="ch on" data-f="Аккаунт-менеджмент">Аккаунт-менеджмент</button><button class="ch" data-f="Онбординг">Онбординг</button><button class="ch" data-f="Поддержка">Поддержка</button></div>
+<div class="arw"><div class="lv"><div class="lvr l2"><i><b>L2</b>по сложности</i><span></span></div><div class="lvr l1"><i><b>L1</b>по сигналу</i><span></span></div><div class="lvr l0"><i><b>L0</b>по умолчанию</i><span></span></div></div>
+<div><div style="font:700 15px Inter;color:#64748B;margin-bottom:10px">Как задачи попадают к людям</div><div class="ros"><div class="ro"><b>По навыкам</b><span>Удержание идёт тем, кто умеет успокоить клиента, расширение — тем, кто умеет продавать</span></div><div class="ro"><b>По ценности</b><span>В неделе у каждого задачи сопоставимой ценности, а не только маленькие клиенты</span></div><div class="ro"><b>По истории</b><span>Если с клиентом уже был удачный опыт, шанс получить его задачу выше. Но без возврата к портфелю</span></div></div></div></div>
+<div class="cap"><div style="display:flex;flex-direction:column;gap:18px"><div><div class="h" style="font-size:22px">Сколько нужно людей</div><p style="font-size:15px;color:#475569;margin-top:6px">Размер команды теперь считают не от базы клиентов, а от сигналов, где нужен человек.</p></div>
+<div class="sl"><div class="slh"><b>Сигналов в неделю, где нужен человек</b><span id="cso"></span></div><input type="range" id="cs" min="50" max="1000" step="10" value="300"></div>
+<div class="sl"><div class="slh"><b>Задач на специалиста в неделю</b><span id="cto"></span></div><input type="range" id="ct" min="10" max="60" step="1" value="25"></div>
+<div class="sw"><button class="ch on" data-s="1">Обычный период</button><button class="ch" data-s="1.5">Сезон</button></div></div>
+<div class="cpo"><b id="cp2"></b><span>специалистов</span></div></div>
+</section>
+
+<section class="sec" id="qs" style="padding-top:20px"><div class="eb">04 · Открытые вопросы</div><h2 class="h">Чего не решит AI-инструмент</h2>
+<div class="qs"><div class="q a"><i>Решение TaxDome</i><b>Данные</b><span>Без качественных данных о клиентах CS не построить. С них и начинаем</span></div><div class="q a"><i>Решение TaxDome</i><b>Ответственность</b><span>За агента отвечает чемпион от функции вместе с техническим специалистом</span></div><div class="q a"><i>Решение TaxDome</i><b>Автономность</b><span>Заранее решить, где агент решает сам, а где обязан позвать человека</span></div><div class="q"><i>Открытый вопрос</i><b>Компетенции</b><span>Как растить специалистов, если простые задачи забирает AI?</span></div><div class="q"><i>Открытый вопрос</i><b>Мотивация</b><span>Как оценивать вклад без закреплённого портфеля?</span></div><div class="q"><i>Открытый вопрос</i><b>Доверие</b><span>Как сохранить преемственность клиентского опыта?</span></div></div></section>
+
+<section class="sec" id="plan" style="padding-top:20px"><div class="eb">05 · С чего начать</div><h2 class="h">Один эксперимент вместо реорганизации</h2>
+<div class="cks"><label class="ck"><input type="checkbox" data-k="0"><span><i>01</i>Проверить, что данные продукта, CRM и биллинга связаны</span></label><label class="ck"><input type="checkbox" data-k="1"><span><i>02</i>Измерить, как клиенты откликаются на проактивные касания</span></label><label class="ck"><input type="checkbox" data-k="2"><span><i>03</i>Выбрать один сигнал, который вы уже давно измеряете</span></label><label class="ck"><input type="checkbox" data-k="3"><span><i>04</i>Определить, когда в этом сигнале нужен человек</span></label><label class="ck"><input type="checkbox" data-k="4"><span><i>05</i>Задать критерии успеха: какой результат и сколько ресурсов</span></label><label class="ck"><input type="checkbox" data-k="5"><span><i>06</i>Сравнить результаты нескольких сценариев обработки</span></label></div>
+<div class="prog"><b id="pc"></b><button class="btn bs" id="cp">Скопировать план</button></div>
+</section>
+
+<section class="sec" style="padding-top:12px"><div class="quote">AI позволяет видеть каждого клиента. Люди работают там, где их участие действительно меняет результат<div>Екатерина Лазаревская</div></div></section>
+
+<section class="sec" style="padding-top:12px"><div style="border-radius:28px;background:#F0FDFF;border:1.5px solid #CFFAFE;padding:32px;display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center">
+<div><div class="h" style="font-size:26px">Посмотреть доклад целиком</div><div style="font-size:15px;color:#475569;margin-top:6px">Запись CS Conf 2026 · Екатерина в Telegram: <a href="https://t.me/studcs" style="color:#0891B2;font-weight:600">@studcs</a></div></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn bp" href="https://youtube.com/playlist?list=PLeNPbQUT_R60&amp;si=r_kYl_3n6mR6ZB5B" target="_blank" rel="noopener">Смотреть на YouTube →</a><a class="btn bs" href="#">RuTube</a></div></div></section>
+</div>
+<div class="w foot">Заметки подготовлены командой nochurn по докладу и презентации. Формулировки пересказаны, а не процитированы дословно.</div>
+<script>
+(function(){
+var K='nc_itogi_laz',st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}st.done=st.done||{};
+function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
+var STG=["Менеджер сам ищет риски и возможности, выбирает действие и приоритет", "Система находит сигнал, закреплённый менеджер с ним работает. Проверяем вес сигналов и эффект вмешательства", "Система сама определяет приоритет и исполнителя. Клиенты не закреплены за менеджерами"],ARCH={"Аккаунт-менеджмент": ["Стратегические клиенты", "Пул специалистов", "Сигнальные агенты"], "Онбординг": ["Сложные миграции", "Сопровождение по сигналу", "Самостоятельный онбординг"], "Поддержка": ["Расследования и инженеры", "Первая и вторая линии", "AI-агенты поддержки"]},SL=[["Ценность клиента", ["$200", "$2 000", "$20 000", "$100 000", "$200 000"]], ["Сила сигнала", ["Слабый", "Ниже среднего", "Средний", "Сильный", "Очень сильный"]], ["Срочность", ["Терпит", "Неделя", "Несколько дней", "Завтра", "Сегодня"]], ["Можем повлиять", ["Почти нет", "Слабо", "Возможно", "Скорее да", "Точно"]]],PRE=[["$200 · нет платежей 14 дней", [0, 2, 2, 2]], ["$200 000 · нет платежей 14 дней", [4, 2, 3, 3]], ["Фирма закрывается", [3, 4, 4, 0]]];
+// shift toggle
+var tg=document.getElementById('tg'),sh=document.getElementById('shift');
+function setS(v,an){var b=tg.querySelectorAll('button');b.forEach(function(x,i){x.classList.toggle('on',i==v)});var i=tg.querySelector('i');i.style.left=b[v].offsetLeft+'px';i.style.width=b[v].offsetWidth+'px';tg.classList.toggle('n',v==1);sh.classList.toggle('S',v==1);
+ document.getElementById('fo').style.display=v?'none':'';document.getElementById('fn').style.display=v?'':'none';
+ var f=document.getElementById(v?'fn':'fo');if(an)f.querySelectorAll('.fc').forEach(function(c,k){c.style.animation='none';c.offsetHeight;c.style.animation='';c.style.animationDelay=(k*.12)+'s'});
+ document.getElementById('po').style.display=v?'none':'';document.getElementById('pn2').style.display=v?'':'none'}
+tg.querySelectorAll('button').forEach(function(b,i){b.onclick=function(){setS(i,1)}});setS(0);
+window.addEventListener('resize',function(){setS(sh.classList.contains('S')?1:0)});
+// stages
+var sd=document.getElementById('stgd');function stg(k){document.querySelectorAll('.stg').forEach(function(b){b.classList.toggle('on',b.dataset.k==k)});sd.textContent=STG[k]}
+document.querySelectorAll('.stg').forEach(function(b){b.onclick=function(){stg(+b.dataset.k)}});stg(1);
+// simulator
+var ins=[].slice.call(document.querySelectorAll('#sim input'));
+function calc(){var v=ins.map(function(i){return +i.value});v.forEach(function(x,k){document.getElementById('sv'+k).textContent=SL[k][1][x]});
+ var n=v.map(function(x){return (x+1)/5});
+ var health=Math.round((n[1]*.55+n[2]*.45)*100);
+ var att=Math.round(n[0]*n[1]*n[2]*n[3]*100);
+ document.getElementById('hs').textContent=health>=65?'Высокий риск':health>=40?'Средний риск':'Низкий риск';
+ document.getElementById('hm').style.width=health+'%';document.getElementById('hm').style.background=health>=65?'#F87171':health>=40?'#FBBF24':'#34D399';
+ document.getElementById('as').textContent=att+' из 100';document.getElementById('am').style.width=Math.max(att,2)+'%';document.getElementById('am').style.background='#06B6D4';
+ var d,t;
+ if(v[3]==0){d='Отпустить бережно';t='Повлиять почти нельзя. Автописьмо: спасибо, что были с нами, вот как сохранить данные'}
+ else if(att>=30){d='Специалист + AI';t='Агент собирает контекст: звонки, поддержка, использование. Специалист получает готовый кейс'}
+ else if(att>=10){d='Агент, человек по подтверждению';t='Агент выясняет причину и собирает контекст. Специалист подключается, если сигнал подтвердился'}
+ else{d='Цифровой сценарий';t='Агент пишет клиенту, предлагает помощь и следит за реакцией'}
+ document.getElementById('dd').textContent=d;document.getElementById('dt').textContent=t}
+ins.forEach(function(i){i.oninput=function(){document.querySelectorAll('[data-p]').forEach(function(b){b.classList.remove('on')});calc()}});
+function pre(k){PRE[k][1].forEach(function(x,j){ins[j].value=x});document.querySelectorAll('[data-p]').forEach(function(b){b.classList.toggle('on',b.dataset.p==k)});calc()}
+document.querySelectorAll('[data-p]').forEach(function(b){b.onclick=function(){pre(+b.dataset.p)}});pre(1);
+// architecture
+function arch(f){var a=ARCH[f];['l2','l1','l0'].forEach(function(c,k){document.querySelector('.'+c+' span').textContent=a[k]});document.querySelectorAll('[data-f]').forEach(function(b){b.classList.toggle('on',b.dataset.f==f)})}
+document.querySelectorAll('[data-f]').forEach(function(b){b.onclick=function(){arch(b.dataset.f)}});arch(Object.keys(ARCH)[0]);
+// capacity
+var cs=document.getElementById('cs'),ct=document.getElementById('ct'),sea=1;
+function cap(){var p=Math.ceil(cs.value*sea/ct.value);document.getElementById('cso').textContent=Math.round(cs.value*sea);document.getElementById('cto').textContent=ct.value;document.getElementById('cp2').textContent=p}
+cs.oninput=ct.oninput=cap;document.querySelectorAll('[data-s]').forEach(function(b){b.onclick=function(){sea=+b.dataset.s;document.querySelectorAll('[data-s]').forEach(function(x){x.classList.toggle('on',x==b)});cap()}});cap();
+// checklist
+var bx=document.querySelectorAll('.ck input');function syncChk(){var n=0;bx.forEach(function(b){b.checked=!!st.done[b.dataset.k];if(b.checked)n++});document.getElementById('pc').textContent=n+' из 6 сделано'}
+bx.forEach(function(b){b.onchange=function(){st.done[b.dataset.k]=b.checked;save();syncChk()}});syncChk();
+document.getElementById('cp').onclick=function(){var t='Первый эксперимент с сигналами (по докладу Екатерины Лазаревской, CS Conf 2026)\n\n'+[].map.call(bx,function(b){return (b.checked?'[x] ':'[ ] ')+b.parentNode.querySelector('span').textContent.slice(2).replace(/ /g,' ')}).join('\n');try{navigator.clipboard.writeText(t);this.textContent='Скопировано'}catch(e){}};
+})();
+</script></body></html>
