@@ -50,13 +50,8 @@ a{color:#0E7490}a:hover{color:#14181D}
 .vbtn{position:absolute;right:12px;bottom:12px;font:500 12px/1 'IBM Plex Mono',monospace;letter-spacing:.06em;padding:9px 12px;border-radius:100px;border:0;background:#14181D;color:#FFFFFF;cursor:pointer;min-height:32px}
 .vbtn:focus-visible{outline:2px solid #06B6D4;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.wire i,.seg,.slab,.flow{animation:none;opacity:1}}
-.lbadge{position:absolute;left:14px;top:14px;display:flex;gap:10px;align-items:center;background:#14181D;color:#F8F6F1;border-radius:100px;padding:8px 14px 8px 8px;font:500 12px/1 'IBM Plex Mono',monospace;letter-spacing:.06em;pointer-events:none}
-.lbadge svg{width:26px;height:26px;overflow:visible}
-@media(max-width:480px){.lbadge{left:10px;top:10px;padding:6px 11px 6px 6px;font-size:10.5px;gap:8px}.lbadge svg{width:20px;height:20px}}
 .hl{background:#06B6D4;color:#14181D;padding:0 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.stk{display:inline-flex;align-items:center;min-height:52px;background:#FFFFFF;color:#14181D;font-weight:700;font-size:17px;padding:0 22px;text-decoration:none;box-shadow:6px 6px 0 #06B6D4;transition:transform .15s,box-shadow .15s}
-.stk:hover{transform:translate(2px,2px);box-shadow:4px 4px 0 #06B6D4}
-.stk:focus-visible{outline:3px solid #14181D;outline-offset:3px}
+.cring{width:18px;height:18px;flex:none;overflow:visible}
 </style>
 <style>@media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}</style>
 </head>
@@ -102,18 +97,17 @@ a{color:#0E7490}a:hover{color:#14181D}
 <!-- 1 · HERO: the offer + the product in motion -->
 <section id="start" style="max-width: 1100px; margin: 0 auto; padding: 48px 20px 40px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center; position: relative">
 <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px; position: relative; z-index: 1">
-<div style="display: flex; gap: 10px; align-items: center"><span class="mono" style="font-size: 11px; letter-spacing: 0.12em; background: #06B6D4; border-radius: 6px; padding: 4px 8px">FREE COURSE</span><span class="eb">Customer Success Basics</span></div>
+<div class="eb">Customer Success Basics</div>
 <h1 style="margin: 0; font-size: clamp(34px, 5.2vw, 50px); font-weight: 700; letter-spacing: -0.04em; line-height: 1.05">Learn Customer Success as a <span style="color: #0E7490">system</span> — in 8 short emails.</h1>
 <p style="margin: 0; font-size: 17px; line-height: 1.55; color: #3A4047; max-width: 42ch">No feeds, no 40-hour course. One lesson and one template a day.</p>
-<div><a class="btn btn-d" href="https://gumroad.com/l/nochurn-basics" style="padding: 0 28px">Get the free course</a></div>
+<div><a class="btn btn-d" href="https://gumroad.com/l/nochurn-basics" style="padding: 0 26px 0 20px; gap: 10px"><svg class="cring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="13"></circle><circle cx="61" cy="14" r="11" fill="#06B6D4"></circle></svg><span>Get the free course</span></a></div>
 <div style="font-size: 12.5px; line-height: 1.5; color: #5A626C">Free · no card · just your email · <a href="privacy.html" style="color: inherit">Privacy</a></div>
 <span class="hand" style="margin-top: -2px">8 days · 7 min a day — that's it</span>
-<div style="display: flex; gap: 10px; align-items: center; padding-top: 6px; border-top: 1px solid #E3DFD6; padding-top: 14px"><svg viewBox="0 0 100 100" aria-hidden="true" style="width: 22px; height: 22px; flex: none; overflow: visible"><circle cx="50" cy="50" r="40" fill="none" stroke="#14181D" stroke-width="13"></circle><circle cx="61" cy="14" r="11" fill="#06B6D4"></circle></svg><span style="font-size: 14px; color: #3A4047">Built by practitioners with <b>35+ years</b> in Customer Success and CX</span></div>
+<div style="display: flex; gap: 10px; align-items: center; padding-top: 4px"><span style="font-size: 14px; color: #3A4047">Built by practitioners with <b>35+ years</b> in Customer Success and CX</span></div>
 </div>
 <div style="flex: 1 1 460px; min-width: 0; position: relative; z-index: 1">
 <div style="position: relative">
 <video id="demo" src="nochurn-email-assembly.mp4" poster="poster.jpg" width="1920" height="1080" preload="metadata" autoplay="" muted="" loop="" playsinline="" aria-label="Animation: lesson 1 assembling in an inbox — learn, grab a template, do a task" style="display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 18px; border: 1px solid #E3DFD6; background: #FFFFFF"></video>
-<div class="lbadge" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="#3A4047" stroke-width="13"></circle><circle cx="50" cy="50" r="40" fill="none" stroke="#06B6D4" stroke-width="13" pathLength="100" stroke-dasharray="12.5 87.5" transform="rotate(-90 50 50)"></circle></svg><span>LESSON 1 OF 8</span></div>
 <button id="demoBtn" class="vbtn" type="button" aria-pressed="false" aria-label="Pause animation">Pause</button>
 </div>
 <a href="email.html" class="mono" style="display: inline-block; margin-top: 12px; font-size: 13px; color: #0E7490">Read a sample lesson →</a>
@@ -124,9 +118,9 @@ a{color:#0E7490}a:hover{color:#14181D}
 <section id="for" style="max-width: 1040px; margin: 0 auto; padding: 64px 20px">
 <h2 class="hand" style="margin: 0 0 22px; font-size: clamp(32px, 5vw, 42px); font-weight: 600; letter-spacing: 0; line-height: 1.1">sound like you?</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px">
-<div style="border: 1px solid #E3DFD6; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 10px"><div style="width: 44px; height: 44px; border-radius: 12px; background: #14181D; display: grid; place-items: center"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px; fill: none; stroke: #06B6D4; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"><path d="M5 21V4"></path><path d="M5 4h11l-2.5 4L16 12H5"></path></svg></div><div style="font-size: 19px; font-weight: 600; letter-spacing: -0.01em">New to Customer Success</div><div style="font-size: 15px; color: #5A626C; line-height: 1.5">Get the whole picture in one week.</div></div>
-<div style="border: 1px solid #E3DFD6; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 10px"><div style="width: 44px; height: 44px; border-radius: 12px; background: #14181D; display: grid; place-items: center"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px; fill: none; stroke: #06B6D4; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"><path d="M4 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></div><div style="font-size: 19px; font-weight: 600; letter-spacing: -0.01em">Moving into CS</div><div style="font-size: 15px; color: #5A626C; line-height: 1.5">From support, sales or account management.</div></div>
-<div style="border: 1px solid #E3DFD6; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 10px"><div style="width: 44px; height: 44px; border-radius: 12px; background: #14181D; display: grid; place-items: center"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px; fill: none; stroke: #06B6D4; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"><path d="M12 3l9 5-9 5-9-5 9-5z"></path><path d="M3 13l9 5 9-5"></path></svg></div><div style="font-size: 19px; font-weight: 600; letter-spacing: -0.01em">Building CS from scratch</div><div style="font-size: 15px; color: #5A626C; line-height: 1.5">Founders and team leads in B2B and AI-native companies.</div></div>
+<div style="border: 1px solid #E3DFD6; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 10px"><div style="font-size: 19px; font-weight: 600; letter-spacing: -0.01em">New to Customer Success</div><div style="font-size: 15px; color: #5A626C; line-height: 1.5">Get the whole picture in one week.</div></div>
+<div style="border: 1px solid #E3DFD6; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 10px"><div style="font-size: 19px; font-weight: 600; letter-spacing: -0.01em">Moving into CS</div><div style="font-size: 15px; color: #5A626C; line-height: 1.5">From support, sales or account management.</div></div>
+<div style="border: 1px solid #E3DFD6; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 10px"><div style="font-size: 19px; font-weight: 600; letter-spacing: -0.01em">Building CS from scratch</div><div style="font-size: 15px; color: #5A626C; line-height: 1.5">Founders and team leads in B2B and AI-native companies.</div></div>
 </div>
 </section>
 
@@ -140,7 +134,7 @@ a{color:#0E7490}a:hover{color:#14181D}
 <div style="display: flex; gap: 12px; align-items: baseline"><span style="color: #0E7490; font-weight: 600">✓</span><span style="font-size: 17px">Map your customer lifecycle and see where churn starts</span></div>
 <div style="display: flex; gap: 12px; align-items: baseline"><span style="color: #0E7490; font-weight: 600">✓</span><span style="font-size: 17px">Tell CS apart from support, account management and CX</span></div>
 </div>
-<div style="display: flex; align-items: center; gap: 16px; margin-top: 6px"><span style="font-weight: 700; font-size: 104px; letter-spacing: -0.05em; line-height: 0.82; color: #0E7490">8</span><span style="font-size: 16px; font-weight: 600; line-height: 1.3; max-width: 22ch">lessons and 8 templates — plus a final quiz and a badge.</span></div>
+<div style="font-size: 15px; color: #3A4047">Plus 8 templates, a final quiz and a badge.</div>
 </div>
 <div style="flex: 1 1 300px; min-width: 0">
 <div class="mono" style="font-size: 11px; letter-spacing: 0.14em; color: #14181D; margin-bottom: 10px">INSIDE · 8 EMAILS</div>
@@ -160,7 +154,7 @@ a{color:#0E7490}a:hover{color:#14181D}
 </section>
 
 <!-- 2 · THE JOURNEY -->
-<section id="path" style="background: #F1EEE7">
+<section id="path" style="border-top: 1px solid #E3DFD6">
 <div style="max-width: 720px; margin: 0 auto; padding: 64px 20px">
 <h2 style="margin: 0 0 8px; font-size: clamp(28px, 4.6vw, 38px); font-weight: 600; letter-spacing: -0.025em; line-height: 1.1">From first steps to <span class="hl">a full CS system</span></h2>
 <p style="margin: 0 0 36px; font-size: 16px; color: #5A626C">Start free. Go further when you're ready.</p>
@@ -221,10 +215,10 @@ a{color:#0E7490}a:hover{color:#14181D}
 </div>
 
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px">
-<div style="border: 1px solid #E3DFD6; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 10px"><svg viewBox="0 0 100 100" aria-hidden="true" style="width: 44px; height: 44px"><circle cx="50" cy="50" r="40" fill="none" stroke="#EAE7E0" stroke-width="13"></circle><circle cx="50" cy="50" r="40" fill="none" stroke="#06B6D4" stroke-width="13" pathLength="100" stroke-dasharray="18 82" stroke-dashoffset="-1" transform="rotate(-90 50 50)"></circle></svg><div style="font-size: 20px; font-weight: 600; letter-spacing: -0.02em">Customer Success Strategy</div><div style="font-size: 14.5px; color: #5A626C">Goals, segments and a one-page CS strategy</div><span class="mono" style="font-size: 10.5px; letter-spacing: 0.14em; color: #5A626C">SOON</span></div>
-<div style="border: 1px solid #E3DFD6; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 10px"><svg viewBox="0 0 100 100" aria-hidden="true" style="width: 44px; height: 44px"><circle cx="50" cy="50" r="40" fill="none" stroke="#EAE7E0" stroke-width="13"></circle><circle cx="50" cy="50" r="40" fill="none" stroke="#06B6D4" stroke-width="13" pathLength="100" stroke-dasharray="18 82" stroke-dashoffset="-21" transform="rotate(-90 50 50)"></circle></svg><div style="font-size: 20px; font-weight: 600; letter-spacing: -0.02em">Metrics &amp; Analytics</div><div style="font-size: 14.5px; color: #5A626C">What to measure at every stage, with calculators</div><span class="mono" style="font-size: 10.5px; letter-spacing: 0.14em; color: #5A626C">SOON</span></div>
-<div style="border: 1px solid #E3DFD6; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 10px"><svg viewBox="0 0 100 100" aria-hidden="true" style="width: 44px; height: 44px"><circle cx="50" cy="50" r="40" fill="none" stroke="#EAE7E0" stroke-width="13"></circle><circle cx="50" cy="50" r="40" fill="none" stroke="#06B6D4" stroke-width="13" pathLength="100" stroke-dasharray="18 82" stroke-dashoffset="-41" transform="rotate(-90 50 50)"></circle></svg><div style="font-size: 20px; font-weight: 600; letter-spacing: -0.02em">Processes &amp; Tools</div><div style="font-size: 14.5px; color: #5A626C">Core CS playbooks and your tool stack</div><span class="mono" style="font-size: 10.5px; letter-spacing: 0.14em; color: #5A626C">SOON</span></div>
-<div style="border: 1px solid #E3DFD6; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 10px"><svg viewBox="0 0 100 100" aria-hidden="true" style="width: 44px; height: 44px"><circle cx="50" cy="50" r="40" fill="none" stroke="#EAE7E0" stroke-width="13"></circle><circle cx="50" cy="50" r="40" fill="none" stroke="#06B6D4" stroke-width="13" pathLength="100" stroke-dasharray="18 82" stroke-dashoffset="-61" transform="rotate(-90 50 50)"></circle></svg><div style="font-size: 20px; font-weight: 600; letter-spacing: -0.02em">Team &amp; Operating Model</div><div style="font-size: 14.5px; color: #5A626C">Who owns what across the customer lifecycle</div><span class="mono" style="font-size: 10.5px; letter-spacing: 0.14em; color: #5A626C">SOON</span></div>
+<div style="border: 1px solid #E3DFD6; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 10px"><div style="font-size: 20px; font-weight: 600; letter-spacing: -0.02em">Customer Success Strategy</div><div style="font-size: 14.5px; color: #5A626C">Goals, segments and a one-page CS strategy</div><span class="mono" style="font-size: 10.5px; letter-spacing: 0.14em; color: #5A626C">SOON</span></div>
+<div style="border: 1px solid #E3DFD6; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 10px"><div style="font-size: 20px; font-weight: 600; letter-spacing: -0.02em">Metrics &amp; Analytics</div><div style="font-size: 14.5px; color: #5A626C">What to measure at every stage, with calculators</div><span class="mono" style="font-size: 10.5px; letter-spacing: 0.14em; color: #5A626C">SOON</span></div>
+<div style="border: 1px solid #E3DFD6; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 10px"><div style="font-size: 20px; font-weight: 600; letter-spacing: -0.02em">Processes &amp; Tools</div><div style="font-size: 14.5px; color: #5A626C">Core CS playbooks and your tool stack</div><span class="mono" style="font-size: 10.5px; letter-spacing: 0.14em; color: #5A626C">SOON</span></div>
+<div style="border: 1px solid #E3DFD6; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 10px"><div style="font-size: 20px; font-weight: 600; letter-spacing: -0.02em">Team &amp; Operating Model</div><div style="font-size: 14.5px; color: #5A626C">Who owns what across the customer lifecycle</div><span class="mono" style="font-size: 10.5px; letter-spacing: 0.14em; color: #5A626C">SOON</span></div>
 </div>
 
 
@@ -311,7 +305,7 @@ a{color:#0E7490}a:hover{color:#14181D}
 <section style="background: #E3F6F9; color: #14181D">
 <div style="max-width: 1040px; margin: 0 auto; padding: 56px 20px 40px; display: flex; flex-direction: column; gap: 22px; align-items: flex-start">
 <h2 style="margin: 0; font-size: clamp(28px, 4.6vw, 38px); font-weight: 600; letter-spacing: -0.025em; line-height: 1.1">Start your path in Customer Success</h2>
-<div><a class="stk" href="https://gumroad.com/l/nochurn-basics">Get the free course</a></div>
+<div><a class="btn btn-d" href="https://gumroad.com/l/nochurn-basics" style="padding: 0 26px 0 20px; gap: 10px"><svg class="cring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="13"></circle><circle cx="61" cy="14" r="11" fill="#06B6D4"></circle></svg><span>Get the free course</span></a></div>
 <div style="font-size: 12.5px; line-height: 1.5; color: #5A626C">Free · no card · just your email · <a href="privacy.html" style="color: inherit">Privacy</a></div>
 
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; width: 100%; padding-top: 28px; margin-top: 12px; border-top: 1px solid #BFE6EE">
