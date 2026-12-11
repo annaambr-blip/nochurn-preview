@@ -221,10 +221,11 @@ footer{padding:90px 0 36px;border-top:1px solid var(--line)}
 .mh{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:64px}
 .mh h2{max-width:760px}
 .mq-l{color:#8A869B;margin-bottom:18px;display:block}
-.mq{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;cursor:grab;padding:18px 0 46px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.mq{overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;padding:18px 0 46px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .mq::-webkit-scrollbar{display:none}
 .mq.drag{cursor:grabbing}
-.mq .tr{display:flex;align-items:center;gap:88px;width:max-content;padding:0 40px}
+.mq .tr{display:flex;align-items:center;gap:88px;width:max-content;will-change:transform;transform:translate3d(0,0,0);backface-visibility:hidden}
+.mq .tr img{flex:none}
 
 .mq img{-webkit-user-drag:none;user-select:none;pointer-events:auto}
 .mq img{height:40px;width:auto;max-width:210px;object-fit:contain;filter:grayscale(1) contrast(1.1);opacity:.55;transition:.35s}
@@ -506,6 +507,14 @@ section{padding:120px 0!important}
   .join-band{padding:88px 0!important}
   .join-band .join{padding:0!important}
 }
+
+.fiba-band .cta{gap:14px;margin-top:8px}
+.fcta-1{background:#fff;color:#1A0B1F;font-size:17px;font-weight:600;padding:18px 30px;box-shadow:0 0 0 6px rgba(255,255,255,.08),0 18px 40px -12px rgba(216,145,232,.7)}
+.fcta-1:hover{background:#F6E3FA;transform:translateY(-2px)}
+.fcta-1 i{font-style:normal;transition:.2s}.fcta-1:hover i{transform:translateX(4px)}
+.fcta-2{border:1.5px solid rgba(255,255,255,.55);color:#fff;font-size:17px;font-weight:600;padding:17px 28px}
+.fcta-2:hover{background:#fff;color:#1A0B1F;border-color:#fff}
+@media(max-width:640px){.fiba-band .cta{flex-direction:column;align-items:stretch}.fcta-1,.fcta-2{justify-content:center;font-size:16px;padding:16px 22px}}
 </style>
 </head>
 <body>
@@ -599,8 +608,8 @@ section{padding:120px 0!important}
         <div class="sub disp">FinTech & Banking Forum</div>
         <p class="desc">Annual regional conference for regulators, banks, fintechs, investors and tech leaders.</p>
         <div class="cta">
-          <a href="https://fintech-association.com/fiba-2026/" class="btn btn-w">Register interest</a>
-          <a href="#" class="btn btn-o">Become a sponsor</a>
+          <a href="https://fintech-association.com/fiba-2026/" class="btn fcta-1">Register for FIBA 2027 <i>→</i></a>
+          <a href="mailto:contact@fintech-association.com?subject=FIBA%202027%20sponsorship" class="btn fcta-2">Become a sponsor</a>
         </div>
         <div class="fb-facts">
           <div><span class="mono">Where</span><b>Tashkent, Uzbekistan</b></div>
@@ -749,22 +758,21 @@ requestAnimationFrame(draw);
 })();
 
 
-document.querySelectorAll('.mq').forEach((m,k)=>{
-  const dir=m.classList.contains('rev')?-1:1, sp=0.45;let pause=0,pos=0,down=false,sx=0,sl=0;
-  const half=()=>m.querySelector('.tr').scrollWidth/2;
-  if(dir<0){m.scrollLeft=half();}
-  pos=m.scrollLeft;
-  const hold=()=>{pause=performance.now()+2200};
-  ['touchstart','wheel','pointerdown'].forEach(e=>m.addEventListener(e,hold,{passive:true}));
-  m.addEventListener('scroll',()=>{if(performance.now()<pause)pos=m.scrollLeft},{passive:true});
-  m.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;sx=e.clientX;sl=m.scrollLeft;m.classList.add('drag')});
-  addEventListener('pointermove',e=>{if(!down)return;hold();m.scrollLeft=sl-(e.clientX-sx);pos=m.scrollLeft});
-  addEventListener('pointerup',()=>{down=false;m.classList.remove('drag')});
-  (function f(){const h=half();
-    if(performance.now()>pause&&!matchMedia('(prefers-reduced-motion: reduce)').matches){pos+=sp*dir;}
-    if(pos>=h)pos-=h; if(pos<=0)pos+=h;
-    if(performance.now()>pause) m.scrollLeft=pos; else {let s=m.scrollLeft;if(s>=h){s-=h;m.scrollLeft=s}else if(s<=1){s+=h;m.scrollLeft=s}pos=s}
-    requestAnimationFrame(f)})();
+document.querySelectorAll('.mq').forEach(m=>{
+  const tr=m.querySelector('.tr'),dir=m.classList.contains('rev')?1:-1,sp=28;
+  const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let half=tr.scrollWidth/2,x=dir>0?-half:0,drag=false,sx=0,sx0=0,v=0,lx=0,lt=0,resume=0,last=performance.now();
+  const meas=()=>{half=tr.scrollWidth/2};addEventListener('resize',meas);addEventListener('load',meas);
+  const wrap=()=>{if(half<=0)return;while(x<=-half)x+=half;while(x>0)x-=half};
+  m.addEventListener('pointerdown',e=>{drag=true;sx=e.clientX;sx0=x;lx=e.clientX;lt=performance.now();v=0;m.classList.add('drag');m.setPointerCapture&&m.setPointerCapture(e.pointerId)});
+  m.addEventListener('pointermove',e=>{if(!drag)return;const n=performance.now();x=sx0+(e.clientX-sx);v=(e.clientX-lx)/Math.max(1,n-lt)*1000;lx=e.clientX;lt=n;wrap()});
+  const up=()=>{if(!drag)return;drag=false;m.classList.remove('drag');resume=performance.now()+1500};
+  m.addEventListener('pointerup',up);m.addEventListener('pointercancel',up);m.addEventListener('lostpointercapture',up);
+  m.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();x-=e.deltaX;wrap();resume=performance.now()+1500}},{passive:false});
+  m.querySelectorAll('img').forEach(i=>i.draggable=false);
+  (function f(n){const dt=Math.min(.05,(n-last)/1000);last=n;
+    if(!drag){ if(Math.abs(v)>5){x+=v*dt;v*=Math.pow(.05,dt)} else if(!red&&n>resume){x+=dir*sp*dt} }
+    wrap();tr.style.transform='translate3d('+x.toFixed(2)+'px,0,0)';requestAnimationFrame(f)})(last);
 });
 const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('s',scrollY>20));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
