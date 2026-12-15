@@ -60,4 +60,5 @@ FIBA page sections: hero → about → themes → format → speakers → FinTec
 
 1. Open both pages locally (`python3 -m http.server` in this folder) at desktop and 390 px width.
 2. Check there are no broken images or links.
-3. Write a clear commit message, e.g. `FIBA: update ticket prices`.
+3. If you changed a CSS file, bump the `?v=` number on its `<link>` tag in both pages, so visitors' browsers load the new styles.
+4. Write a clear commit message, e.g. `FIBA: update speakers`.
