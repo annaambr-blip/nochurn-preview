@@ -739,3 +739,14 @@ h1{font-size:clamp(44px,5.4vw,80px)!important}
 @media(max-width:1180px){.progs2{grid-template-columns:1fr 1fr}}
 @media(max-width:1080px){.progs2{grid-template-columns:1fr}.progs2 .progs3{flex-direction:column}}
 .progs2 .pgx .pm{margin-top:auto}.progs2 .pgx .what{margin-bottom:22px}
+.progs2 .pgx .what{min-height:6.4em;margin-bottom:22px}
+.progs2 .pgx .pm{margin-top:0;align-items:start}
+.progs2 .pgx .pm span{line-height:1.35;display:block;margin-top:6px}
+.progs2 .pgx .more{margin-top:auto;padding-top:24px}
+@media(max-width:1080px){.progs2 .pgx .what{min-height:0}}
+/* spacing system: section 120/88, heading→content 56/40, block→block 64/40 */
+#programs .head{margin-bottom:56px}#programs .progs2{margin-top:0}
+.team-s h2{margin-bottom:0}.team-s .team{margin-top:56px}
+#about .net{margin-top:64px}
+@media(max-width:700px){#programs .head{margin-bottom:40px}.team-s .team{margin-top:40px}#about .net{margin-top:40px}}
+@media(max-width:700px){#about.about-s{padding-top:48px!important}}
