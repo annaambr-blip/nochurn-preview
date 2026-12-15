@@ -731,3 +731,11 @@ h1{font-size:clamp(44px,5.4vw,80px)!important}
 .progs3{grid-template-columns:1fr 1fr}
 .pgx .pn{font-size:30px}
 @media(max-width:1080px){.progs2{grid-template-columns:1fr}.progs3{grid-template-columns:1fr}}
+.progs2{grid-template-columns:repeat(3,1fr) .82fr;align-items:stretch}
+.progs2 .progs3{display:flex;flex-direction:column;gap:inherit;margin:0}
+.progs2 .progs3 .mn2{flex:1;justify-content:flex-start}
+.progs2 .pgx .pn{font-size:27px}
+.progs2 .pgx .pb{padding:26px}
+@media(max-width:1180px){.progs2{grid-template-columns:1fr 1fr}}
+@media(max-width:1080px){.progs2{grid-template-columns:1fr}.progs2 .progs3{flex-direction:column}}
+.progs2 .pgx .pm{margin-top:auto}.progs2 .pgx .what{margin-bottom:22px}
