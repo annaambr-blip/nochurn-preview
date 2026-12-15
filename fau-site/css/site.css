@@ -727,3 +727,7 @@ h1{font-size:clamp(44px,5.4vw,80px)!important}
 .nsoc a{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:rgba(255,255,255,.7);transition:.2s}
 .nsoc a:hover{color:#fff;background:rgba(255,255,255,.1)}
 @media(max-width:1080px){.nsoc{display:none}}
+.progs2{grid-template-columns:repeat(3,1fr)}
+.progs3{grid-template-columns:1fr 1fr}
+.pgx .pn{font-size:30px}
+@media(max-width:1080px){.progs2{grid-template-columns:1fr}.progs3{grid-template-columns:1fr}}
