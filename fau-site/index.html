@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FinTech Association of Uzbekistan</title>
-<link rel="stylesheet" href="css/site.css?v=20261215h">
+<link rel="stylesheet" href="css/site.css?v=20261219a">
 </head>
 <body>
 
@@ -124,7 +124,7 @@
 <section id="research" class="research-s">
   <div class="wrap">
     <div class="rs-top rv">
-      <a class="book" href="assets/docs/uzbekistan-fintech-market-report-2026.pdf" target="_blank" rel="noopener">
+      <a class="book" href="#get-report" data-modal="m-report">
         <div class="bk">
           <img src="assets/brand/fau-logo-white.webp" alt="">
           <div><b>Uzbekistan<br>Fintech Market<br>Report 2026</b><span>Fintech Association of Uzbekistan</span></div>
@@ -135,7 +135,7 @@
         <h2>Uzbekistan Fintech Market Report 2026</h2>
         <p>An independent study of Uzbekistan's fintech ecosystem, based on industry data and contributions from banks, fintechs, regulators and international experts.</p>
         <div class="rs-cta">
-          <a href="assets/docs/uzbekistan-fintech-market-report-2026.pdf" target="_blank" rel="noopener" class="btn btn-v">Open the report</a>
+          <a href="#get-report" data-modal="m-report" class="btn btn-v">Get the report</a>
           <span class="rs-meta">38 pages, PDF</span>
         </div>
       </div>
@@ -200,7 +200,7 @@
       <div>
         <h2>Become a member</h2>
         <p>Members take part in policy proposals, get early access to research and speak at FIBA.</p>
-        <a href="mailto:contact@fintech-association.com" class="btn btn-v jbtn">Apply for membership</a>
+        <a href="#apply" data-modal="m-member" class="btn btn-v jbtn">Apply for membership</a>
       </div>
       <div class="steps">
         <div class="st"><span class="num">1</span><div><h4>Apply</h4><p>Send a short note about your company.</p></div></div>
@@ -283,5 +283,47 @@ const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.class
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
 document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*80+'ms';io.observe(el)});
 </script>
+
+<!-- Forms: submissions go to the association's WordPress (Forminator). See CLAUDE.md, "Forms". -->
+<div class="modal" id="m-report" role="dialog" aria-modal="true" aria-labelledby="mr-t" hidden>
+  <div class="mbox">
+    <button class="mx" type="button" aria-label="Close">&times;</button>
+    <form class="fx" data-form-id="847" data-kind="report" novalidate>
+      <span class="eye mono">Free download</span>
+      <h3 id="mr-t">Uzbekistan Fintech Market Report 2026</h3>
+      <p class="fsub">Leave your details and the report opens right away.</p>
+      <div class="frow"><label>First name*<input name="name-1-first-name" required autocomplete="given-name"></label><label>Last name<input name="name-1-last-name" autocomplete="family-name"></label></div>
+      <label>Email*<input type="email" name="email-1" required autocomplete="email"></label>
+      <label>Company*<input name="text-1" required autocomplete="organization"></label>
+      <button class="btn btn-v fsend" type="submit">Get the report</button>
+      <p class="ferr" hidden></p>
+    </form>
+    <div class="fdone" hidden>
+      <h3>Thank you!</h3>
+      <p class="fsub">Your report is ready.</p>
+      <a class="btn btn-v" href="assets/docs/uzbekistan-fintech-market-report-2026.pdf" target="_blank" rel="noopener">Open the report (PDF)</a>
+    </div>
+  </div>
+</div>
+<div class="modal" id="m-member" role="dialog" aria-modal="true" aria-labelledby="mm-t" hidden>
+  <div class="mbox">
+    <button class="mx" type="button" aria-label="Close">&times;</button>
+    <form class="fx" data-form-id="829" data-kind="member" novalidate>
+      <span class="eye mono">Membership</span>
+      <h3 id="mm-t">Apply for membership</h3>
+      <p class="fsub">Tell us about your company. We reply within 7 business days.</p>
+      <label>Name*<input name="name-1" required autocomplete="name"></label>
+      <div class="frow"><label>Email*<input type="email" name="email-1" required autocomplete="email"></label><label>Phone<input type="tel" name="phone-1" autocomplete="tel"></label></div>
+      <label>About your company<textarea name="textarea-1" rows="3" maxlength="180"></textarea></label>
+      <button class="btn btn-v fsend" type="submit">Send application</button>
+      <p class="ferr" hidden></p>
+    </form>
+    <div class="fdone" hidden>
+      <h3>Thank you!</h3>
+      <p class="fsub">We received your application and will contact you soon.</p>
+    </div>
+  </div>
+</div>
+<script src="js/forms.js?v=1" defer></script>
 </body>
 </html>

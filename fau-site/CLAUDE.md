@@ -62,3 +62,18 @@ FIBA page sections: hero → about → themes → format → speakers → FinTec
 2. Check there are no broken images or links.
 3. If you changed a CSS file, bump the `?v=` number on its `<link>` tag in both pages, so visitors' browsers load the new styles.
 4. Write a clear commit message, e.g. `FIBA: update speakers`.
+
+## Forms (report download and membership)
+
+- The two forms on the home page (`#m-report`, `#m-member` in `index.html`, logic in `js/forms.js`) send submissions to the association's **WordPress**, which still runs on the same hosting behind this static site.
+- Submissions are in **wp-admin → Forminator → Submissions**: report form = "PDF" (id 847), membership = "Контактная форма" (id 829).
+- `js/forms.js` first loads the WordPress page `/fau-forms/` (it contains both Forminator forms) to get a fresh security token, then posts to `/wp-admin/admin-ajax.php`. Do not delete that WordPress page or those two forms.
+- If sending fails, the report is still shown (never block the download) and the membership form shows the contact email.
+- Forms only work on the real domain. On GitHub Pages previews they fall back as described above.
+- Never add or change field names without also changing the Forminator form in WordPress.
+
+## Hosting setup (for reference, do not change)
+
+- Hosting: Hostinger, folder `public_html`. WordPress stays installed there; this static site sits on top of it.
+- The `.htaccess` in `public_html` belongs to WordPress and is **not** in this repo. Its first line was set to `DirectoryIndex index.html index.php` so the new home page opens instead of WordPress. Never commit an `.htaccess` file.
+- Old WordPress pages and files (e.g. `/wp-content/uploads/...`) keep working.

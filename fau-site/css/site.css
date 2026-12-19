@@ -750,3 +750,20 @@ h1{font-size:clamp(44px,5.4vw,80px)!important}
 #about .net{margin-top:64px}
 @media(max-width:700px){#programs .head{margin-bottom:40px}.team-s .team{margin-top:40px}#about .net{margin-top:40px}}
 @media(max-width:700px){#about.about-s{padding-top:48px!important}}
+/* modal forms */
+.modal{position:fixed;inset:0;z-index:200;background:rgba(10,7,11,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px}
+.modal[hidden]{display:none}
+.mbox{position:relative;width:100%;max-width:520px;max-height:calc(100vh - 40px);overflow:auto;background:var(--lt);color:var(--ink);border-radius:24px;padding:40px}
+.mx{position:absolute;right:16px;top:12px;border:0;background:none;font-size:30px;line-height:1;color:#7A7690;cursor:pointer;padding:6px}
+.mbox .eye{color:var(--v);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.mbox h3{font-family:"Instrument Sans";font-weight:600;font-size:28px;letter-spacing:-.03em;line-height:1.1;margin:10px 0 8px;color:var(--ink)}
+.fsub{color:var(--ink2);font-size:15.5px;margin:0 0 22px}
+.fx label{display:block;font-size:13px;font-weight:600;color:var(--ink2);margin-bottom:14px}
+.fx input,.fx textarea{display:block;width:100%;margin-top:6px;font:inherit;font-weight:400;font-size:16px;color:var(--ink);background:#fff;border:1px solid var(--lline);border-radius:12px;padding:13px 14px;outline:none;transition:.2s;box-sizing:border-box}
+.fx input:focus,.fx textarea:focus{border-color:var(--v);box-shadow:0 0 0 3px rgba(142,58,158,.14)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fsend{width:100%;justify-content:center;margin-top:8px;border:0;cursor:pointer;font-size:16px;padding:15px 22px}
+.fsend:disabled{opacity:.7;cursor:default}
+.ferr{color:#B3261E;font-size:14px;margin:12px 0 0}.ferr a{text-decoration:underline}
+.fdone .btn{margin-top:4px}
+@media(max-width:560px){.mbox{padding:30px 22px;border-radius:20px}.frow{grid-template-columns:1fr;gap:0}.mbox h3{font-size:24px}}
